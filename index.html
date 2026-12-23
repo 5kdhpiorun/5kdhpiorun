@@ -1590,11 +1590,11 @@
             <!-- 5 KAFELKÓW ZASTĘPÓW -->
             <div class="schedule-grid">
                 <div class="schedule-card">
-                    <span class="patrol-name"><span>🐆</span> <span>RYSIE</span></span>
-                    <span class="meeting-time">Piątek 18:00 – 19:30</span>
-                    <span class="meeting-place">Katolicka Szkoła Podstawowa im. św. Joanny Beretty Molli</span>
+                    <span class="patrol-name"><span>🪖</span> <span>KOMANDOSI</span></span>
+                    <span class="meeting-time">Wtorek 15:30 – 17:00</span>
+                    <span class="meeting-place">Katolicka Szkoła Podstawowa im. św. Jadwigi Królowej</span>
                 </div>
-                
+
                 <div class="schedule-card">
                     <span class="patrol-name"><span>🦊</span> <span>LISY</span></span>
                     <span class="meeting-time">Czwartek 17:00 – 18:30</span>
@@ -1608,14 +1608,14 @@
                 </div>
 
                 <div class="schedule-card">
-                    <span class="patrol-name"><span>🪖</span> <span>KOMANDOSI</span></span>
-                    <span class="meeting-time">Wtorek 15:30 – 17:00</span>
-                    <span class="meeting-place">Katolicka Szkoła Podstawowa im. św. Jadwigi Królowej</span>
+                    <span class="patrol-name"><span>🐆</span> <span>RYSIE</span></span>
+                    <span class="meeting-time">Piątek 18:00 – 19:30</span>
+                    <span class="meeting-place">Katolicka Szkoła Podstawowa im. św. Joanny Beretty Molli</span>
                 </div>
 
                 <div class="schedule-card">
                     <span class="patrol-name"><span>Ⅴ</span> <span>ZASTĘP V</span></span>
-                    <span class="meeting-time">Czwartek 17:00 – 18:30</span>
+                    <span class="meeting-time">Piątek 17:00 – 18:00</span>
                     <span class="meeting-place">SP nr 153 im. ks. prof. Józefa Tischnera</span>
                 </div>
             </div>
@@ -1989,7 +1989,7 @@
                     </p>
                     
                     <a href="mundur-harcerski.pdf" target="_blank" class="doc-link-btn">
-                        <span>Pobierz / Wyświetl poradnik mundurowy</span>
+                        <span>Poradnik Mundurowy</span>
                         <span>↗</span>
                     </a>
                 </div>
@@ -2187,14 +2187,14 @@
             <div style="flex: 1; min-width: 300px;">
                 <div style="width: 100%; height: 380px; border-radius: 12px; border: 2px solid #2a2a2a; overflow: hidden; box-shadow: var(--shadow-3d);">
                     <iframe 
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2559.3905094191697!2d19.920611176884386!3d50.10351397152431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47165bb4b93196a5%3A0x67db2b704c3e8068!2sStelmach%C3%B3w%20137%2C%2031-349%20Krak%C3%B3w!5e0!3m2!1spl!2spl!4v1700000000000!5m2!1spl!2spl" 
+                        src="https://www.google.com/maps/d/embed?mid=1EQ4VlvJFmLVTJLAQYOut9XOzwFdmSro" 
                         width="100%" 
                         height="100%" 
-                        style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" 
+                        style="border:0;" 
                         allowfullscreen="" 
                         loading="lazy" 
                         referrerpolicy="no-referrer-when-downgrade"
-                        title="Katolicka Szkoła Podstawowa im. św. Joanny Beretty Molli">
+                        title="Mapa szkół, w których działamy">
                     </iframe>
                 </div>
             </div>
@@ -2215,11 +2215,11 @@
     <script>
         // --- 1. DYNAMICZNA PUNKTACJA ZASTĘPÓW (AUTOMATYCZNE SORTOWANIE) ---
         const patrolsData = [
-            { name: "Rysie", color: "#ff4500", score: 37 },
-            { name: "Komandosi", color: "#00bfff", score: 17 },
-            { name: "Rosomaki", color: "#8B4513", score: 34 },
-            { name: "Lisy", color: "#2e8b57", score: 30 },
-            { name: "Zastęp V", color: "#8a2be2", score: 19 }
+            { name: "Rysie", color: "#ff4500", score: 71 },
+            { name: "Komandosi", color: "#00bfff", score: 53 },
+            { name: "Rosomaki", color: "#8B4513", score: 68 },
+            { name: "Lisy", color: "#2e8b57", score: 75 },
+            { name: "Zastęp V", color: "#8a2be2", score: 45 }
         ];
 
         function renderPatrolChart() {
@@ -2231,7 +2231,6 @@
 
             sorted.forEach((patrol, index) => {
                 const rank = index + 1;
-                const diff = patrol.score - sorted[0].score;
                 const percent = Math.round((patrol.score / maxScore) * 100);
 
                 let rankClass = '';
@@ -2242,11 +2241,6 @@
                 const row = document.createElement('div');
                 row.className = `chart-row ${rankClass}`;
 
-                let diffHtml = '';
-                if (diff < 0) {
-                    diffHtml = `<span class="chart-diff">−${Math.abs(diff)}</span>`;
-                }
-
                 row.innerHTML = `
                     <div class="chart-rank">${rank}</div>
                     <div class="chart-info-col">
@@ -2256,7 +2250,6 @@
                                 <span>${patrol.name}</span>
                             </div>
                             <div class="chart-score-info">
-                                ${diffHtml}
                                 <span>${patrol.score} pkt</span>
                             </div>
                         </div>
